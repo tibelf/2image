@@ -1,0 +1,42 @@
+paths:
+  base_model: models/base/NoobAI-XL-v1.1.safetensors
+  lora: models/lora/niji.safetensors
+  motion_module: models/motion/animatediff-motion-module
+  output_dir: outputs
+  cache_dir: null
+
+prompts:
+  main: "1girl, anime illustration, detailed eyes, soft lighting, niji style"
+  motion: "subtle blink, hair moving slightly, gentle head tilt"
+  negative: "lowres, bad hands, bad anatomy, blurry, extra limbs, mutation, style change"
+
+generation:
+  steps: 24
+  guidance_scale: 7.5
+  width: 512
+  height: 768
+  scheduler: dpmpp_2m
+  eta: 0.0
+  seed: 42
+  lora_scale: 0.75
+  precision: fp16
+  use_xformers: true
+
+motion:
+  num_frames: 16
+  fps: 12
+  strength: 0.55
+  steps: 12
+  context_window: 4
+  blend_weight: 0.2
+
+quality:
+  enable_checks: false
+  clip_similarity_threshold: 0.9
+  lpips_min: 0.05
+  lpips_max: 0.15
+
+export:
+  format: webp
+  quality: 80
+  lossless: false
